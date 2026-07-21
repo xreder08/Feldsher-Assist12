@@ -1,7 +1,10 @@
 import axios from 'axios'
 
+// В деве прокси Vite перенаправляет /api на localhost:8000 (см. vite.config.js).
+// В проде (Vercel) нужно явно указать адрес задеплоенного бэкенда через
+// переменную окружения VITE_API_URL, например: https://feldsher-backend.onrender.com/api
 const apiClient = axios.create({
-  baseURL: '/api',
+  baseURL: import.meta.env.VITE_API_URL || '/api',
 })
 
 // Автоматически добавляем токен авторизации, если он есть

@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: feldsher-backend
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: FRONTEND_ORIGINS
+        value: "*"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: feldsher-db
+          property: connectionString
+
+databases:
+  - name: feldsher-db
+    plan: free

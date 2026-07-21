@@ -6,3 +6,7 @@ passlib[bcrypt]==1.7.4
 bcrypt==4.0.1
 python-dotenv==1.0.1
 pydantic[email]>=2.10
+# Для продакшена рекомендуется Postgres вместо SQLite (нужен на Render/Railway,
+# т.к. у них эфемерная файловая система — файл sqlite будет теряться при рестарте).
+# Если используешь DATABASE_URL=postgresql://..., этот драйвер обязателен.
+psycopg2-binary==2.9.9

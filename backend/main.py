@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -13,11 +15,16 @@ run_light_automigrations()
 
 app = FastAPI(title="Feldsher Assist — AI-триаж для фельдшера ФАП", version="0.1.0")
 
-# CORS — чтобы фронтенд на другом порту мог стучаться в бэк
+# CORS — чтобы фронтенд на другом порту/домене мог стучаться в бэк.
+# На проде задай FRONTEND_ORIGINS в переменных окружения, например:
+# FRONTEND_ORIGINS=https://feldsher-assist.vercel.app,https://mydomain.com
+_origins_env = os.getenv("FRONTEND_ORIGINS", "*")
+_origins = ["*"] if _origins_env == "*" else [o.strip() for o in _origins_env.split(",")]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # на хакатоне ок, в проде указать конкретные домены
-    allow_credentials=True,
+    allow_origins=_origins,
+    allow_credentials=_origins != ["*"],  # с credentials=True нельзя allow_origins=["*"] по спеке CORS
     allow_methods=["*"],
     allow_headers=["*"],
 )
